@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a0a00;font-family:'Noto Serif Devanagari',serif;color:#3d2b1f;min-height:100vh;overflow-x:hidden}
+
+/* Floating particles */
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;animation:float linear infinite;opacity:0}
+@keyframes float{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) rotate(720deg);opacity:0}}
+
+.page{max-width:680px;margin:0 auto;padding:16px;position:relative;z-index:1}
+
+/* Nav tabs */
+.nav{display:flex;justify-content:center;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.nav button{
+  background:rgba(255,255,255,0.08);border:1px solid #c9a86c55;
+  padding:8px 16px;font-family:'Noto Serif Devanagari',serif;font-size:12px;
+  color:#e8c97a;cursor:pointer;border-radius:20px;transition:all 0.3s;letter-spacing:0.5px
+}
+.nav button.active,.nav button:hover{background:#c9a86c;color:#1a0a00;border-color:#c9a86c;transform:translateY(-2px)}
+
+/* Card */
+.card{
+  background:linear-gradient(160deg,#fffdf5 0%,#fef7e4 60%,#fdf3d8 100%);
+  border:1px solid #c9a86c;border-radius:8px;position:relative;overflow:hidden;
+  box-shadow:0 0 40px rgba(201,168,108,0.3),0 0 80px rgba(201,168,108,0.1)
+}
+.card::before{content:'';position:absolute;inset:7px;border:1px solid #e8c97a88;border-radius:4px;pointer-events:none;z-index:1}
+.inner{padding:32px 36px;position:relative;z-index:2}
+
+/* Corners SVG */
+.corner{position:absolute;width:70px;height:70px;z-index:3}
+.c-tl{top:0;left:0}.c-tr{top:0;right:0;transform:scaleX(-1)}
+.c-bl{bottom:0;left:0;transform:scaleY(-1)}.c-br{bottom:0;right:0;transform:scale(-1,-1)}
+
+/* Mandala bg */
+.mandala-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;opacity:0.04;pointer-events:none;z-index:1}
+
+.ganesh-icon{text-align:center;font-size:40px;margin-bottom:6px;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+.shubh{text-align:center;font-family:'Playfair Display',serif;font-size:38px;font-style:italic;color:#b5292a;letter-spacing:2px;margin-bottom:4px;text-shadow:0 2px 8px rgba(181,41,42,0.2)}
+.wedding-date{text-align:center;font-size:12px;letter-spacing:2px;color:#8b6340;padding:8px 0 18px;border-bottom:1px solid #e8c97a}
+
+.shlok{text-align:center;font-size:12.5px;color:#6b4c35;line-height:2;font-style:italic;padding:14px 0;border-top:1px solid #e8c97a;border-bottom:1px solid #e8c97a;margin:14px 0}
+
+/* Couple names */
+.couple-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0}
+.role{font-size:10px;letter-spacing:2.5px;color:#8b6340;text-transform:uppercase}
+.name-box{
+  position:relative;cursor:pointer;text-align:center;padding:10px 28px;
+  border-radius:4px;transition:all 0.3s;
+}
+.name-box:hover{background:rgba(201,168,108,0.15);transform:scale(1.02)}
+.name-box .name{font-size:30px;font-weight:700;color:#b5292a;line-height:1.2}
+.name-box .sub{font-size:12px;color:#6b4c35;margin-top:3px}
+.tooltip{
+  display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  background:#3d2b1f;color:#fdf6e3;font-size:11px;padding:6px 12px;border-radius:4px;
+  white-space:nowrap;pointer-events:none;z-index:10;letter-spacing:0.3px
+}
+.tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#3d2b1f}
+.name-box:hover .tooltip{display:block}
+
+.hearts{font-size:22px;color:#c9a86c;letter-spacing:8px;text-align:center;margin:4px 0;animation:heartbeat 2s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.1)}50%{transform:scale(1)}}
+
+.divider-text{text-align:center;font-size:13px;color:#8b6340;letter-spacing:3px;margin:8px 0;font-style:italic}
+
+.invite-text{text-align:center;font-size:13px;line-height:2;color:#3d2b1f;margin:14px 0;padding:14px;background:rgba(201,168,108,0.08);border-radius:4px;border:1px dashed #e8c97a}
+
+/* Event cards */
+.section-title{text-align:center;font-size:18px;font-weight:700;color:#3d2b1f;border-bottom:2px solid #c9a86c;padding-bottom:8px;margin:22px 0 14px;letter-spacing:1px}
+
+.event-day{
+  background:linear-gradient(135deg,#fdf0d5,#fefaf0);
+  border-radius:6px;padding:14px 16px;margin-bottom:12px;
+  border-left:3px solid #c9a86c;cursor:pointer;transition:all 0.3s;
+  box-shadow:0 2px 6px rgba(201,168,108,0.15)
+}
+.event-day:hover{transform:translateX(4px);box-shadow:4px 4px 12px rgba(201,168,108,0.25)}
+.event-day.expanded{background:linear-gradient(135deg,#fde8b0,#fdf0d5)}
+.event-day-header{display:flex;justify-content:space-between;align-items:center}
+.event-day-title{font-size:14px;font-weight:700;color:#8b3a0f}
+.expand-icon{color:#c9a86c;font-size:16px;transition:transform 0.3s}
+.event-day.expanded .expand-icon{transform:rotate(180deg)}
+.event-rows{overflow:hidden;max-height:0;transition:max-height 0.4s ease}
+.event-day.expanded .event-rows{max-height:200px}
+.event-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;border-bottom:1px dotted #dfc490}
+.event-row:last-child{border-bottom:none}
+.event-name{font-weight:600;display:flex;align-items:center;gap:6px}
+.event-time{color:#b5292a;font-size:12px;font-weight:600}
+
+.venue-box{
+  background:linear-gradient(135deg,#fdf0d5,#fef8e8);border:1px solid #dfc490;
+  border-radius:6px;padding:16px;text-align:center;font-size:13px;line-height:1.9;
+  color:#3d2b1f;margin-top:6px;transition:all 0.3s;cursor:pointer
+}
+.venue-box:hover{box-shadow:0 4px 12px rgba(201,168,108,0.3);transform:translateY(-2px)}
+.venue-box strong{color:#8b3a0f;display:block;margin-bottom:4px;font-size:14px}
+
+/* Countdown */
+.countdown{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0;
+}
+.cd-box{
+  background:linear-gradient(135deg,#3d2b1f,#5a3d28);
+  border-radius:6px;padding:10px 4px;text-align:center;
+  border:1px solid #c9a86c55;transition:transform 0.3s
+}
+.cd-box:hover{transform:translateY(-3px)}
+.cd-num{font-size:26px;font-weight:700;color:#e8c97a;line-height:1}
+.cd-label{font-size:10px;color:#c9a86c;letter-spacing:1px;margin-top:4px}
+
+/* Family */
+.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.family-box{
+  background:linear-gradient(135deg,#fdf0d5,#fef8e8);border-radius:6px;
+  padding:14px;border:1px solid #e8c97a;transition:all 0.3s;cursor:pointer
+}
+.family-box:hover{box-shadow:0 4px 12px rgba(201,168,108,0.3);transform:translateY(-3px)}
+.family-box h4{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8b6340;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e8c97a}
+.family-box p{font-size:12.5px;line-height:1.9;color:#3d2b1f}
+
+.fun-line{text-align:center;font-size:12.5px;color:#6b4c35;margin-top:16px;line-height:2;font-style:italic;padding:10px;background:rgba(201,168,108,0.08);border-radius:4px}
+
+/* RSVP */
+.rsvp-section{margin-top:20px;text-align:center}
+.rsvp-btn{
+  background:linear-gradient(135deg,#b5292a,#8b1a1a);color:#fdf6e3;
+  border:none;padding:12px 32px;font-family:'Noto Serif Devanagari',serif;
+  font-size:14px;border-radius:4px;cursor:pointer;letter-spacing:1px;
+  transition:all 0.3s;box-shadow:0 4px 12px rgba(181,41,42,0.3)
+}
+.rsvp-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(181,41,42,0.4)}
+.rsvp-form{display:none;margin-top:14px;background:rgba(201,168,108,0.1);padding:16px;border-radius:6px;border:1px dashed #e8c97a;text-align:left}
+.rsvp-form.show{display:block}
+.rsvp-form label{font-size:12px;color:#8b6340;display:block;margin-bottom:3px}
+.rsvp-form input,.rsvp-form select{
+  width:100%;padding:8px 10px;margin-bottom:10px;font-family:'Noto Serif Devanagari',serif;
+  font-size:12px;border:1px solid #dfc490;border-radius:4px;background:#fffdf7;color:#3d2b1f
+}
+.rsvp-submit{
+  background:#c9a86c;border:none;color:#1a0a00;padding:8px 24px;
+  font-family:'Noto Serif Devanagari',serif;font-size:13px;border-radius:4px;
+  cursor:pointer;font-weight:700;width:100%;transition:all 0.3s
+}
+.rsvp-submit:hover{background:#b5292a;color:#fdf6e3}
+.rsvp-thanks{display:none;color:#8b3a0f;font-size:14px;padding:10px;text-align:center;font-weight:600}
+
+/* Contact bar */
+.contact-bar{
+  background:linear-gradient(135deg,#3d2b1f,#2a1a0a);color:#fdf6e3;
+  text-align:center;padding:14px 20px;font-size:12px;letter-spacing:0.5px;line-height:2
+}
+.contact-bar span{color:#e8c97a;font-weight:600}
+
+.p{display:none}.p.show{display:block}
+
+/* page transition */
+.p.show{animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* map link */
+.map-link{
+  display:inline-block;margin-top:8px;color:#b5292a;font-size:12px;
+  text-decoration:none;border-bottom:1px dotted #b5292a;transition:color 0.2s
+}
+.map-link:hover{color:#8b1a1a}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="page">
+  <div class="nav">
+    <button class="active" onclick="show(0,this)">🌸 निमंत्रण</button>
+    <button onclick="show(1,this)">📅 कार्यक्रम</button>
+    <button onclick="show(2,this)">⏳ काउंटडाउन</button>
+    <button onclick="show(3,this)">👨‍👩‍👧‍👦 परिवार</button>
+    <button onclick="show(4,this)">✉️ RSVP</button>
+  </div>
+
+  <!-- PAGE 1: Invitation -->
+  <div class="p show" id="p0">
+    <div class="card">
+      <svg class="corner c-tl" viewBox="0 0 70 70"><path d="M0,0 L70,0 L70,12 Q22,12 12,22 L0,70 Z" fill="#c9a86c" opacity="0.35"/><circle cx="9" cy="9" r="5" fill="#c9a86c" opacity="0.6"/><circle cx="20" cy="5" r="2" fill="#e8c97a" opacity="0.5"/></svg>
+      <svg class="corner c-tr" viewBox="0 0 70 70"><path d="M0,0 L70,0 L70,70 L58,22 Q48,12 0,12 Z" fill="#c9a86c" opacity="0.35"/><circle cx="61" cy="9" r="5" fill="#c9a86c" opacity="0.6"/></svg>
+      <svg class="corner c-bl" viewBox="0 0 70 70"><path d="M0,0 L12,48 Q22,58 70,58 L70,70 L0,70 Z" fill="#c9a86c" opacity="0.35"/></svg>
+      <svg class="corner c-br" viewBox="0 0 70 70"><path d="M70,0 L58,48 Q48,58 0,58 L0,70 L70,70 Z" fill="#c9a86c" opacity="0.35"/></svg>
+
+      <svg class="mandala-bg" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#c9a86c" stroke-width="1"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#c9a86c" stroke-width="0.5"/>
+        <circle cx="100" cy="100" r="50" fill="none" stroke="#c9a86c" stroke-width="1"/>
+        <circle cx="100" cy="100" r="30" fill="none" stroke="#c9a86c" stroke-width="0.5"/>
+        <line x1="100" y1="10" x2="100" y2="190" stroke="#c9a86c" stroke-width="0.5"/>
+        <line x1="10" y1="100" x2="190" y2="100" stroke="#c9a86c" stroke-width="0.5"/>
+        <line x1="27" y1="27" x2="173" y2="173" stroke="#c9a86c" stroke-width="0.5"/>
+        <line x1="173" y1="27" x2="27" y2="173" stroke="#c9a86c" stroke-width="0.5"/>
+      </svg>
+
+      <div class="inner">
+        <div class="ganesh-icon">🕉️</div>
+        <div class="shubh">शुभ विवाह</div>
+        <div class="wedding-date">सोमवार, दिनांक 06 जुलाई, 2026</div>
+
+        <div class="shlok">
+          ॥ श्री गणेशाय नमः ॥<br>
+          विघ्न हरण मंगल करण, श्री गणपति महाराज।<br>
+          प्रथम निमंत्रण आपको, पूरण करियो काज।।
+        </div>
+
+        <div class="couple-wrap">
+          <div class="role">आयुष्मान</div>
+          <div class="name-box">
+            <div class="tooltip">सुपुत्र: श्रीमती मंजू एवं श्री नेकी राम सैनी</div>
+            <div class="name">कुलदीप (पुनीत)</div>
+            <div class="sub">ग्राम नीमका, सेक्टर-72, फ़रीदाबाद</div>
+          </div>
+
+          <div class="hearts">❦ 💍 ❦</div>
+          <div class="divider-text">~ दांपत्य सूत्र बंधन ~</div>
+
+          <div class="role">आयुष्मति कुमारी</div>
+          <div class="name-box">
+            <div class="tooltip">सुपुत्री: श्रीमती ममता एवं श्री अशोक सैनी (DHBVN)</div>
+            <div class="name">चित्रा (दीपांशी)</div>
+            <div class="sub">B-115, तिरखा कॉलोनी, बल्लभगढ़, फरीदाबाद</div>
+          </div>
+        </div>
+
+        <div class="invite-text">
+          परमपिता परमेश्वर की असीम अनुकंपा से यह शुभ अवसर प्राप्त हुआ है।<br>
+          इस मांगलिक बंधन की पावन बेला पर <strong>आपकी ज्योतिमयी उपस्थिति</strong><br>
+          अति प्रार्थनीय व वांछनीय है।<br><br>
+          <strong>आपका आगमन हमारा परम सौभाग्य होगा।</strong>
+        </div>
+      </div>
+      <div class="contact-bar">
+        <span>प्रेषक: श्री नेकी राम सैनी</span><br>
+        ग्राम नीमका, सेक्टर-72, फ़रीदाबाद, हरयाणा<br>
+        📞 9990938156 &nbsp;|&nbsp; 7840875455 &nbsp;|&nbsp; 9990823963
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: Schedule -->
+  <div class="p" id="p1">
+    <div class="card">
+      <div class="inner">
+        <div class="ganesh-icon" style="font-size:28px">🕉️</div>
+        <div class="shlok" style="margin-top:8px">
+          रिद्धि सिद्धि के सहित पधारो गौरी पुत्र गणेश।<br>
+          कुटुंब सहित सवदेव पधारो ब्रह्मा विष्णु महेश।।
+        </div>
+
+        <div class="section-title">वैवाहिक कार्यक्रम</div>
+        <p style="text-align:center;font-size:11px;color:#8b6340;margin-bottom:12px">👆 कार्यक्रम पर क्लिक करें विवरण देखने के लिए</p>
+
+        <div class="event-day" onclick="toggleDay(this)">
+          <div class="event-day-header">
+            <div class="event-day-title">🗓️ गुरुवार, 2 जुलाई 2026</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="event-rows">
+            <div class="event-row"><span class="event-name">🪔 लगन समारोह</span><span class="event-time">शाम 5:00 बजे</span></div>
+            <div class="event-row"><span class="event-name">🍽️ प्रीतिभोज</span><span class="event-time">शाम 7:00 बजे</span></div>
+          </div>
+        </div>
+
+        <div class="event-day" onclick="toggleDay(this)">
+          <div class="event-day-header">
+            <div class="event-day-title">🗓️ रविवार, 5 जुलाई 2026</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="event-rows">
+            <div class="event-row"><span class="event-name">🪷 चाक</span><span class="event-time">शाम 5:00 बजे</span></div>
+          </div>
+        </div>
+
+        <div class="event-day" onclick="toggleDay(this)">
+          <div class="event-day-header">
+            <div class="event-day-title">🎊 सोमवार, 6 जुलाई 2026 — विवाह दिवस</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="event-rows">
+            <div class="event-row"><span class="event-name">🐴 घुड़चढ़ी</span><span class="event-time">शाम 4:00 बजे</span></div>
+            <div class="event-row"><span class="event-name">🎺 बारात प्रस्थान</span><span class="event-time">शाम 7:00 बजे</span></div>
+          </div>
+        </div>
+
+        <div class="venue-box" onclick="openMap()">
+          <strong>🏛️ विवाह स्थल — क्लिक करें नक्शा देखें</strong>
+          छत्रपति शिवाजी वेलफेयर सोसाइटी द्वारा संचालित<br>
+          कम्युनिटी सेंटर, सेक्टर-3,<br>
+          बल्लभगढ़, फरीदाबाद, (हरयाणा)<br>
+          <span class="map-link">📍 Google Maps पर खोलें →</span>
+        </div>
+
+        <div class="fun-line" style="margin-top:16px">
+          कोल्डड्रिंक पियेगें, पॉपकॉर्न खायेगें।<br>
+          चाचू/भाई की शादी में धूम मचायेगें॥<br>
+          <span style="font-size:11px;color:#8b6340">— तनिष, कनिष्का, रितिक, निक्की, जिया, भूमिका, मुकुल</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: Countdown -->
+  <div class="p" id="p2">
+    <div class="card">
+      <div class="inner">
+        <div class="ganesh-icon">⏳</div>
+        <div class="shubh" style="font-size:24px">शादी में कितना समय बाकी?</div>
+        <div class="wedding-date" style="margin-bottom:16px">06 जुलाई 2026, सोमवार</div>
+
+        <div class="countdown">
+          <div class="cd-box"><div class="cd-num" id="cd-d">--</div><div class="cd-label">दिन</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-h">--</div><div class="cd-label">घंटे</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-m">--</div><div class="cd-label">मिनट</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-s">--</div><div class="cd-label">सेकंड</div></div>
+        </div>
+
+        <div class="invite-text" style="margin-top:16px">
+          🎊 इस शुभ अवसर पर अपनी उपस्थिति से<br>
+          <strong>कुलदीप और चित्रा</strong> का जीवन सुंदर बनाइए!
+        </div>
+
+        <div style="margin-top:20px">
+          <div class="section-title">📋 कार्यक्रम सारांश</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+            <div style="background:rgba(201,168,108,0.15);padding:10px;border-radius:4px;border-left:3px solid #c9a86c">
+              <strong style="color:#8b3a0f">2 जुलाई</strong><br>लगन समारोह<br>प्रीतिभोज
+            </div>
+            <div style="background:rgba(201,168,108,0.15);padding:10px;border-radius:4px;border-left:3px solid #c9a86c">
+              <strong style="color:#8b3a0f">5 जुलाई</strong><br>चाक
+            </div>
+            <div style="background:rgba(181,41,42,0.1);padding:10px;border-radius:4px;border-left:3px solid #b5292a;grid-column:1/-1">
+              <strong style="color:#b5292a">🎊 6 जुलाई — विवाह दिवस</strong><br>घुड़चढ़ी (शाम 4 बजे) · बारात प्रस्थान (शाम 7 बजे)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: Family -->
+  <div class="p" id="p3">
+    <div class="card">
+      <div class="inner">
+        <div class="ganesh-icon" style="font-size:28px">🕉️</div>
+        <div class="shlok">
+          श्रीमती हीरा देवी धर्मपत्नी स्व. श्री खेमचंद सैनी<br>
+          अपने सुपौत्र <strong>आयुष्मान कुलदीप (पुनीत)</strong> के विवाह में<br>
+          आपको सादर आमंत्रित करती हैं।
+        </div>
+
+        <div class="section-title">परिवारजन</div>
+        <div class="family-grid">
+          <div class="family-box">
+            <h4>विनीत (वर पक्ष)</h4>
+            <p>
+              श्री भीम सिंह सैनी<br>
+              श्री टेकचंद सैनी<br>
+              श्री देशराज सैनी<br>
+              श्री हंस राज सैनी<br>
+              श्री जय प्रकाश सैनी
+            </p>
+          </div>
+          <div class="family-box">
+            <h4>दर्शनाभिलाषी</h4>
+            <p>
+              प्रवेश<br>
+              राहुल, मनीष<br>
+              सोनू, गौरव<br>
+              अर्जुन, ओम प्रकाश<br>
+              अंशु
+            </p>
+          </div>
+        </div>
+
+        <div class="invite-text" style="margin-top:16px;font-size:12.5px">
+          <strong>वधू पक्ष:</strong> B-115, तिरखा कॉलोनी, बल्लभगढ़, फरीदाबाद, (हरयाणा)<br>
+          <strong>वर पक्ष:</strong> ग्राम नीमका, सेक्टर-72, फ़रीदाबाद, हरयाणा
+        </div>
+      </div>
+      <div class="contact-bar">
+        <span>संपर्क करें</span><br>
+        📞 9990938156 &nbsp;|&nbsp; 7840875455 &nbsp;|&nbsp; 9990823963
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 5: RSVP -->
+  <div class="p" id="p4">
+    <div class="card">
+      <div class="inner">
+        <div class="ganesh-icon">✉️</div>
+        <div class="shubh" style="font-size:22px">आपकी उपस्थिति की पुष्टि</div>
+        <div class="wedding-date" style="margin-bottom:16px">क्या आप समारोह में पधारेंगे?</div>
+
+        <div class="invite-text">
+          🙏 कृपया अपनी उपस्थिति की सूचना दें<br>
+          ताकि हम आपके स्वागत की उचित तैयारी कर सकें।
+        </div>
+
+        <div class="rsvp-section">
+          <button class="rsvp-btn" onclick="toggleRSVP()">✅ हाँ, हम ज़रूर आएंगे!</button>
+          <div class="rsvp-form" id="rsvpForm">
+            <label>आपका नाम</label>
+            <input type="text" id="rname" placeholder="श्रीमान / श्रीमती ...">
+            <label>मोबाइल नंबर</label>
+            <input type="tel" id="rphone" placeholder="10 अंक">
+            <label>कितने सदस्य आएंगे?</label>
+            <select id="rcount">
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5+</option>
+            </select>
+            <label>कौन से कार्यक्रम में?</label>
+            <select id="revent">
+              <option>सभी कार्यक्रम</option>
+              <option>लगन समारोह (2 जुलाई)</option>
+              <option>चाक (5 जुलाई)</option>
+              <option>विवाह दिवस (6 जुलाई)</option>
+            </select>
+            <button class="rsvp-submit" onclick="submitRSVP()">🙏 पुष्टि करें</button>
+          </div>
+          <div class="rsvp-thanks" id="rsvpThanks">
+            🎊 धन्यवाद! आपकी उपस्थिति से यह समारोह और भी शोभायमान होगा।<br>
+            <span style="font-size:12px;color:#8b6340">हम आपसे मिलने के लिए उत्सुक हैं!</span>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;border-top:1px solid #e8c97a;padding-top:16px">
+          <div class="section-title" style="margin-top:0">📍 स्थान</div>
+          <div class="venue-box" onclick="openMap()">
+            <strong>विवाह स्थल — नक्शा देखें</strong>
+            कम्युनिटी सेंटर, सेक्टर-3, बल्लभगढ़<br>
+            फरीदाबाद, हरयाणा<br>
+            <span class="map-link">📍 Google Maps →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Particles
+(function(){
+  var c=document.getElementById('particles');
+  var colors=['#c9a86c','#e8c97a','#f5e0a0','#fff8e1','#b5292a55','#ffd700'];
+  for(var i=0;i<30;i++){
+    var d=document.createElement('div');
+    d.className='particle';
+    var s=Math.random()*8+4;
+    d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*100)+'%;background:'+colors[Math.floor(Math.random()*colors.length)]+';animation-duration:'+(Math.random()*12+8)+'s;animation-delay:'+(Math.random()*10)+'s;';
+    c.appendChild(d);
+  }
+})();
+
+// Nav
+function show(idx,btn){
+  document.querySelectorAll('.p').forEach((p,i)=>p.classList.toggle('show',i===idx));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// Toggle events
+function toggleDay(el){
+  el.classList.toggle('expanded');
+}
+
+// Map
+function openMap(){
+  window.open('https://maps.google.com/?q=Community+Center+Sector+3+Ballabhgarh+Faridabad','_blank');
+}
+
+// Countdown
+function updateCD(){
+  var target=new Date('2026-07-06T19:00:00+05:30');
+  var now=new Date();
+  var diff=target-now;
+  if(diff<=0){
+    document.getElementById('cd-d').textContent='00';
+    document.getElementById('cd-h').textContent='00';
+    document.getElementById('cd-m').textContent='00';
+    document.getElementById('cd-s').textContent='00';
+    return;
+  }
+  var d=Math.floor(diff/86400000);
+  var h=Math.floor((diff%86400000)/3600000);
+  var m=Math.floor((diff%3600000)/60000);
+  var s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+updateCD();setInterval(updateCD,1000);
+
+// RSVP
+function toggleRSVP(){
+  var f=document.getElementById('rsvpForm');
+  f.classList.toggle('show');
+}
+function submitRSVP(){
+  var n=document.getElementById('rname').value.trim();
+  if(!n){alert('कृपया अपना नाम लिखें');return;}
+  document.getElementById('rsvpForm').style.display='none';
+  document.querySelector('.rsvp-btn').style.display='none';
+  var t=document.getElementById('rsvpThanks');
+  t.style.display='block';
+}
+</script>
+</body>
+</html>
